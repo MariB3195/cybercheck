@@ -8,6 +8,20 @@ The project focuses on usability, privacy, and security awareness.
 
 ## Features
 
+## Screenshots
+
+### Homepage
+![CyberCheck Homepage](screenshots/homepage.png)
+
+### Password Strength Checker
+![Password Checker](screenshots/password-checker.png)
+
+### Website Security Checker
+![Website Security Checker](screenshots/website-security.png)
+
+### JWT Decoder
+![JWT Decoder](screenshots/jwt-decoder.png)
+
 ### 1. Website Security Checker
 - Checks HTTPS usage.
 - Inspects common HTTP security headers.
