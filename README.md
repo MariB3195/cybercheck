@@ -1,58 +1,169 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CyberCheck – Free Online Cybersecurity Toolkit
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+CyberCheck is a free, web-based cybersecurity toolkit built with Laravel, PHP, JavaScript, and Tailwind CSS.
 
-## About Laravel
+It provides simple tools to perform basic security checks, analyze passwords, decode JWT tokens, generate cryptographic hashes, and export security reports.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The project focuses on usability, privacy, and security awareness.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. Website Security Checker
+- Checks HTTPS usage.
+- Inspects common HTTP security headers.
+- Checks cookie security attributes.
+- Uses passive security checks.
+- Does not perform exploits or aggressive scans.
 
-## Learning Laravel
+### 2. Password Strength Checker
+- Evaluates password strength.
+- Checks length, uppercase and lowercase letters, numbers, and symbols.
+- Provides immediate feedback.
+- Password analysis is performed locally in the browser.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 3. JWT Decoder
+- Decodes JWT headers and payloads.
+- Displays the token signature.
+- Processes tokens locally in the browser.
+- Does not verify JWT signatures.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 4. Hash Generator
+- Generates SHA-256 and SHA-512 hashes.
+- Uses the Web Crypto API.
+- Processes input locally in the browser.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 5. Security Report
+- Generates a summary of the available security tools.
+- Exports reports in JSON format.
+- Creates reports locally in the browser.
 
-## Agentic Development
+## Technologies
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- **Backend:** PHP, Laravel
+- **Frontend:** Blade, JavaScript, Tailwind CSS
+- **Build Tool:** Vite
+- **Database:** SQLite
+- **Cryptography:** Web Crypto API
+- **Testing:** PHPUnit / Laravel Testing
+
+## Installation
+
+### Requirements
+
+- PHP 8.3 or later
+- Composer
+- Node.js and npm
+- Git
+
+### 1. Clone the repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/MariB3195/cybercheck.git
+cd cybercheck
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Install PHP dependencies
 
-## Contributing
+```bash
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Configure the environment
 
-## Code of Conduct
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+On Windows PowerShell, use:
 
-## Security Vulnerabilities
+```powershell
+Copy-Item .env.example .env
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 4. Configure the database
 
-## License
+CyberCheck uses SQLite by default.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Make sure the SQLite database file configured in `.env` exists, then run:
+
+```bash
+php artisan migrate
+```
+
+### 5. Install frontend dependencies
+
+```bash
+npm install
+npm run build
+```
+
+### 6. Start the development server
+
+```bash
+php artisan serve
+```
+
+Open the application at:
+
+http://127.0.0.1:8000
+
+## Running Tests
+
+Run the automated test suite with:
+
+```bash
+php artisan test
+```
+
+Build frontend assets with:
+
+```bash
+npm run build
+```
+
+## Privacy and Security
+
+CyberCheck is designed with privacy in mind.
+
+- Passwords are analyzed locally in the browser.
+- JWT tokens are decoded locally and are not uploaded.
+- Hash generation happens locally using the Web Crypto API.
+- Security reports are generated locally.
+- Website Security Checker sends the submitted URL to the CyberCheck backend, which performs the requested HTTP checks.
+
+**Important limitations:**
+
+- Website checks are passive and do not constitute a complete security audit.
+- A decoded JWT is not necessarily valid or trustworthy. Signature verification is not performed.
+- Password strength results are heuristic estimates, not guarantees of password security.
+- Hash functions are not encryption.
+
+## Project Goals
+
+CyberCheck was created as a practical project to explore:
+
+- Web application development with Laravel.
+- Frontend development with JavaScript.
+- Basic web security concepts.
+- Secure HTTP requests and SSRF prevention.
+- Privacy-conscious client-side processing.
+- Automated testing.
+
+## Disclaimer
+
+CyberCheck is intended for educational purposes and basic security awareness.
+
+Only use the Website Security Checker on websites you are authorized to assess.
+
+The results are informational and should not be considered a substitute for a professional security assessment.
+
+## Author
+
+**MariB3195**
+
+GitHub: https://github.com/MariB3195
+
+---
+
+*CyberCheck – Simple tools for better cybersecurity awareness.*
