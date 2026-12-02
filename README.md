@@ -179,5 +179,10 @@ The results are informational and should not be considered a substitute for a pr
 GitHub: https://github.com/MariB3195
 
 ---
+## License
+
+Copyright (c) 2026 MariB3195. All rights reserved.
+
+This project is publicly available for viewing and educational purposes. No permission is granted to copy, modify, distribute, or use this software without prior written permission from the copyright holder.
 
 *CyberCheck – Simple tools for better cybersecurity awareness.*
